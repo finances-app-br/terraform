@@ -269,8 +269,27 @@ Give each token the narrowest scope that works: for this stack that is
 | `caa_report_email`                | `""`              | Publishes an `iodef` record when set.        |
 | `bff_jwt_secret`                  | —                 | **Required.** BFF token signing key.         |
 | `bff_admin_api_key`               | `null`            | Enables `createUser` / `updateUser`.         |
+| `bff_request_log_body`            | `full`            | BFF request/response logging, see below.     |
 | `enable_cognito`                  | `true`            | Legacy Cognito pool, no longer used.         |
 | `jwt_authorizer`                  | `null`            | Unused while the BFF route has no authorizer.|
+
+## BFF request logs
+
+Every GraphQL request to the BFF ends in one JSON line in
+`/aws/lambda/<project_name>-bff` (see `app-bff/README.md`, "Request logs").
+`bff_request_log_body` becomes `REQUEST_LOG_BODY` and decides how much of the
+request and response goes with it: `off`, `summary` (lists collapsed to their
+length) or `full` (query, variables and response data). Passwords and tokens
+are redacted at every level; `full` does copy users' records into the logs
+for `log_retention_days`.
+
+`logs.tf` saves three CloudWatch Logs Insights queries under the
+`<project_name>/` folder (Logs Insights → Saved queries):
+
+- **requests** — the latest requests, one row each; expand a row to read the
+  whole JSON, request and response included.
+- **errors** — 4xx/5xx and GraphQL errors with their code and message.
+- **latency** — calls, errors and p50/p95 duration per operation.
 
 ## Running the migration by hand
 

@@ -89,6 +89,9 @@ resource "aws_lambda_function" "service" {
           NODE_ENV = "production"
           # HS256 key the BFF signs and verifies its access tokens with.
           JWT_SECRET = var.bff_jwt_secret
+          # How much of each GraphQL request and response goes into the
+          # request log line (off | summary | full). Secrets are redacted.
+          REQUEST_LOG_BODY = var.bff_request_log_body
         },
         # Guards the administrative createUser / updateUser mutations
         # (x-admin-key header). Unset disables them.

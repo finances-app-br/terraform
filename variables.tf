@@ -429,6 +429,17 @@ variable "bff_jwt_secret" {
   }
 }
 
+variable "bff_request_log_body" {
+  description = "How much of each GraphQL request and response the BFF writes to its CloudWatch log line (REQUEST_LOG_BODY): `off` (metadata only), `summary` (variables and response data with every list replaced by its length) or `full` (query, variables and response data). Passwords and tokens are always redacted, but `full` copies users' financial records into the logs for `log_retention_days`."
+  type        = string
+  default     = "full"
+
+  validation {
+    condition     = contains(["off", "summary", "full"], var.bff_request_log_body)
+    error_message = "bff_request_log_body must be off, summary or full."
+  }
+}
+
 variable "bff_admin_api_key" {
   description = "Key for the BFF's administrative createUser / updateUser mutations, sent in the x-admin-key header (ADMIN_API_KEY). Null or empty disables them. At least 32 characters; prefer TF_VAR_bff_admin_api_key from the keychain."
   type        = string
