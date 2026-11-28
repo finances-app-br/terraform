@@ -104,9 +104,13 @@ variable "lambda_memory_size" {
 }
 
 variable "lambda_timeout" {
-  description = "Lambda timeout (seconds)."
+  description = <<-EOT
+    Lambda timeout (seconds). The first request after Aurora pauses waits
+    ~15 s or more for the cluster to resume, so keep this close to API
+    Gateway's 30 s integration limit rather than below the resume time.
+  EOT
   type        = number
-  default     = 15
+  default     = 29
 }
 
 variable "lambda_reserved_concurrency" {

@@ -28,7 +28,7 @@ aurora_subnet_count = 2
 # ---- Lambda ----
 lambda_runtime              = "nodejs24.x"
 lambda_memory_size          = 256
-lambda_timeout              = 15
+lambda_timeout              = 29
 lambda_reserved_concurrency = -1 # set a positive cap to bound cost/blast radius
 enable_xray_tracing         = true
 log_retention_days          = 14
